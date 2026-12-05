@@ -1,0 +1,30 @@
+{
+  "name": "First Call",
+  "version": "0.1.0",
+  "plugins": {
+    "sample": {
+      "on": true,
+      "options": {
+        "notes": true
+      }
+    },
+    "website": {
+      "on": true,
+      "options": {}
+    },
+    "dmdagent": {
+      "on": true,
+      "options": {}
+    }
+  },
+  "apps": [
+    "office",
+    "driver",
+    "owner",
+    "support"
+  ],
+  "branding": {
+    "company": "First Call",
+    "color": "#1a3d6e"
+  }
+}

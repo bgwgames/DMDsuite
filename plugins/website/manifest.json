@@ -1,0 +1,13 @@
+{
+  "id": "website",
+  "name": "Product Website",
+  "kind": "website",
+  "version": 1,
+  "requires": [],
+  "capabilities": ["data", "endpoints", "permissions", "panels"],
+  "options": [],
+  "tables": ["website_edits"],
+  "permissions": ["website.view", "website.edit"],
+  "events": {"publishes": [], "subscribes": []},
+  "ui": {"office_panels": ["website"], "driver_panels": []}
+}

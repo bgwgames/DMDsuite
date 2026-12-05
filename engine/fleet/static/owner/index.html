@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner App - SGEN Console</title>
+<link rel="stylesheet" href="/static/owner/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">O</div>
+      <div>
+        <h1>Owner App</h1>
+        <p>SGEN console<br>our side only</p>
+      </div>
+    </div>
+
+    <nav class="side-section" aria-label="Deploy control">
+      <h2>Staged update</h2>
+      <p class="side-note">Practice tenants first, then all production.
+         A failure halts the rollout in place.</p>
+      <label class="field-label" for="rollout-version">New version</label>
+      <input id="rollout-version" class="input" type="text"
+             placeholder="e.g. 0.2.0">
+      <button id="do-rollout" class="btn btn-primary">Run staged rollout</button>
+      <p id="rollout-result" class="side-note" role="status"></p>
+    </nav>
+
+    <nav class="side-section" aria-label="Platform backups">
+      <h2>Platform backups</h2>
+      <p class="side-note">All tenant databases, hashed, and every backup
+         is restore-tested before it counts. Keep the last 10.</p>
+      <button id="do-backup" class="btn btn-ghost">Run platform backup</button>
+      <p id="backup-result" class="side-note" role="status"></p>
+    </nav>
+
+    <div class="side-footer">
+      <p>Every cross-tenant action is logged (D11).</p>
+      <p>Practice mode - local fleet only.</p>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h2>Fleet</h2>
+        <p class="page-sub">One isolated process + one database per
+           business. No code path ever opens two tenants' data.</p>
+      </div>
+      <button id="refresh" class="btn btn-small">Refresh</button>
+    </header>
+
+    <section class="panel" aria-label="Tenant fleet">
+      <table id="tenants">
+        <thead>
+          <tr><th>Tenant</th><th>Product</th><th>Env</th>
+              <th>Version</th><th>Port</th><th>Status</th>
+              <th class="num">Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-label="Backup history">
+      <h3>Backups</h3>
+      <div id="backups"><p class="empty">No backups yet.</p></div>
+    </section>
+
+    <section class="panel" aria-label="Cross-tenant action log">
+      <h3>Cross-tenant action log</h3>
+      <table id="actions">
+        <thead><tr><th>When</th><th>Action</th><th>Tenant</th>
+                    <th>Detail</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+</div>
+<script src="/static/owner/app.js"></script>
+</body>
+</html>

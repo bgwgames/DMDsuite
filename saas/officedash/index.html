@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- OFFICEdash - the customer dashboard (decision D22). One shell renders
+     every office; pages come from the engine's JSON door. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OFFICEdash</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e2a5c">
+</head>
+<body>
+
+  <!-- ============ SIGN IN ============ -->
+  <div id="signin" class="signin" hidden>
+    <form id="signinForm" class="signin-card" autocomplete="off">
+      <h1>OFFICEdash</h1>
+      <p class="note">Sign in with your office account.</p>
+      <label>Username
+        <input id="inUser" name="username" required autocomplete="username">
+      </label>
+      <label>Password
+        <input id="inPass" name="password" type="password" required autocomplete="current-password">
+      </label>
+      <label>Authenticator code
+        <input id="inCode" name="code" inputmode="numeric" autocomplete="one-time-code"
+               placeholder="6-digit code">
+      </label>
+      <button type="submit" class="btn">Sign in</button>
+      <div id="signinError" class="error" role="alert"></div>
+    </form>
+  </div>
+
+  <!-- ============ THE SHELL ============ -->
+  <div id="app" class="app" hidden>
+    <aside class="rail">
+      <div class="brand">OFFICEdash</div>
+      <nav id="sideNav" class="side-nav" aria-label="Office pages"></nav>
+      <div class="rail-foot">
+        Signed in as <b id="whoami">-</b><br>
+        <a href="#" id="signOutLink">Sign out</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <span class="office-name" id="officeName"></span>
+      </header>
+      <main id="content" class="content"></main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

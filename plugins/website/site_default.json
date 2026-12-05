@@ -1,0 +1,214 @@
+{
+ "version": 1,
+ "brand": {
+  "name": "DMDsuite",
+  "mark": "DMD",
+  "tagline": "The operating system for home-service businesses"
+ },
+ "nav": [
+  {
+   "label": "Platform",
+   "href": "#platform"
+  },
+  {
+   "label": "The engine",
+   "href": "#engine"
+  },
+  {
+   "label": "How it works",
+   "href": "#how"
+  },
+  {
+   "label": "Open the dashboard",
+   "href": "/"
+  }
+ ],
+ "sections": [
+  {
+   "type": "hero",
+   "eyebrow": "DMDsuite \u00b7 built on the Dispatch Engine",
+   "title": "Run your whole home-service business from one screen",
+   "body": "From the first phone call to the final invoice: marketing, dispatch, field work, customer care and accounting \u2014 one platform, one database, no duct tape.",
+   "actions": [
+    {
+     "label": "Open the dashboard",
+     "href": "/"
+    },
+    {
+     "label": "See the platform",
+     "href": "#platform"
+    }
+   ]
+  },
+  {
+   "type": "plugins",
+   "id": "platform",
+   "title": "One platform, five working parts",
+   "intro": "Every part a service business runs on \u2014 and the part that talks to the next one is already built.",
+   "items": [
+    {
+     "title": "Marketing & Lead Generation",
+     "body": "Know where every job came from, and fill the calendar while you sleep.",
+     "plugins": [
+      "Automated campaigns",
+      "Direct mail",
+      "Paid ads",
+      "Call recording for attribution",
+      "Online booking forms"
+     ]
+    },
+    {
+     "title": "Scheduling & Dispatch",
+     "body": "The right van, the right tech, the right window \u2014 on a board you can see at a glance.",
+     "plugins": [
+      "Drag-and-drop dispatch board",
+      "AI-driven route optimization",
+      "Capacity planning",
+      "Real-time technician GPS tracking"
+     ]
+    },
+    {
+     "title": "Field Operations",
+     "body": "Everything the technician needs, on the phone already in their hand.",
+     "plugins": [
+      "Mobile app for technicians",
+      "Job details at a glance",
+      "Photo capture on site",
+      "Mobile estimates",
+      "Payments on-site"
+     ]
+    },
+    {
+     "title": "CRM & Customer Experience",
+     "body": "Customers who feel handled \u2014 and come back because it was easy.",
+     "plugins": [
+      "Customer portals",
+      "Two-way SMS",
+      "Automated alerts",
+      "Service agreement management",
+      "Review request campaigns"
+     ]
+    },
+    {
+     "title": "Financials & Accounting",
+     "body": "The money side, honest and reconciled \u2014 down to the commission on each job.",
+     "plugins": [
+      "Invoicing",
+      "Job costing",
+      "Payroll management",
+      "Commission tracking",
+      "Flat-rate price books",
+      "QuickBooks and Sage Intacct integrations"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pillars",
+   "id": "engine",
+   "title": "Built on the Dispatch Engine",
+   "intro": "The same five pillars this platform is tested on, every day, on synthetic data. The rules the UI is built by live in AGENT.",
+   "items": [
+    {
+     "title": "CORE",
+     "body": "The shared heart: jobs, drivers, vehicles, schedule, chat, accounts and auth. One database, written only one way."
+    },
+    {
+     "title": "PLUGEN",
+     "body": "The plugin engine: every extra capability is a plugin with a manifest. Add a plugin, the product grows; remove it, nothing breaks."
+    },
+    {
+     "title": "JSON API",
+     "body": "One front door for every action: signed in with 2FA, checked against permissions, logged."
+    },
+    {
+     "title": "AGENT",
+     "body": "The single UI + AI-development pillar: the seven-agent standard (architect, designer, developer, QA, security, reviewer, documentation), the locked D rules and the design tokens every screen is built from \u2014 plus the mechanical guarantee (structure, security, scope, install, clean removal) every plugin passes before it ships. This very page is designed under AGENT's rules.",
+     "badge": "where the UI rules live"
+    },
+    {
+     "title": "SGEN",
+     "body": "The builder: turns a build into installers, keeps the products honest, and never ships a red check."
+    }
+   ]
+  },
+  {
+   "type": "stats",
+   "id": "proof",
+   "title": "Built to be changed",
+   "items": [
+    {
+     "value": "5",
+     "label": "pillars, one heart"
+    },
+    {
+     "value": "1",
+     "label": "JSON door for every action"
+    },
+    {
+     "value": "0",
+     "label": "core edits to add a plugin"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "id": "how",
+   "title": "How a job flows through DMDsuite",
+   "intro": "One record, from the first ring to the last receipt.",
+   "items": [
+    {
+     "title": "A lead arrives",
+     "body": "A call, a form or a campaign \u2014 recorded, attributed and turned into a booking."
+    },
+    {
+     "title": "It gets scheduled",
+     "body": "Dispatch places it on the board: the right van, the right window, the route already planned."
+    },
+    {
+     "title": "The tech handles it",
+     "body": "Job details, photos, an estimate and a payment \u2014 captured on site, synced the moment there is signal."
+    },
+    {
+     "title": "The customer feels it",
+     "body": "Alerts, two-way SMS and a portal that answers \u2018where is my tech?\u2019 before they ask."
+    },
+    {
+     "title": "The books close themselves",
+     "body": "Invoice, cost, commission and payroll \u2014 reconciled to QuickBooks or Sage Intacct."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "about-this-site",
+   "title": "This site is itself a plugin \u2014 designed under AGENT's rules",
+   "body": "DMDsuite's product website is content, not code: a JSON document served by the website plugin on PLUGEN. The page you are reading renders whatever the document says \u2014 add a section here, add a plugin there, and the site grows with the product. Its look is not ad-hoc either: like every DMDsuite screen, it is painted from the engine's design tokens and held to AGENT's D12 quality bar \u2014 AGENT is the pillar where the UI rules live, and this site obeys them the way every plugin is asked to. Edit the document from the dashboard; the change is live the next time this page loads."
+  },
+  {
+   "type": "cta",
+   "id": "cta",
+   "title": "See it working",
+   "body": "Open the DMDsuite dashboard. Every check runs on synthetic data \u2014 nothing here ever touches a real business.",
+   "actions": [
+    {
+     "label": "Open the dashboard",
+     "href": "/"
+    }
+   ]
+  }
+ ],
+ "footer": {
+  "body": "DMDsuite \u00b7 Dispatch Engine platform. Synthetic data only until you say otherwise.",
+  "links": [
+   {
+    "label": "Dashboard",
+    "href": "/"
+   },
+   {
+    "label": "Word audit",
+    "href": "/#audit"
+   }
+  ]
+ }
+}

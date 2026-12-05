@@ -1,0 +1,12 @@
+# Normalize line endings so GitKraken/GitHub diffs stay clean across machines
+* text=auto
+
+# Binary files that must never be text-converted
+*.png binary
+*.zip binary
+*.db binary
+*.dpapi binary
+
+# PowerShell wants CRLF on Windows
+*.ps1 text eol=crlf
+*.bat text eol=crlf

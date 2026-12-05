@@ -1,0 +1,15 @@
+{
+  "id": "sample",
+  "name": "Sample (pipeline proof)",
+  "kind": "records",
+  "version": 2,
+  "requires": [],
+  "capabilities": ["data", "events", "permissions", "panels"],
+  "options": [
+    {"id": "notes", "name": "Store completion notes", "default": true}
+  ],
+  "tables": ["sample_items"],
+  "permissions": ["sample.view"],
+  "events": {"publishes": ["sample.added"], "subscribes": ["job.completed"]},
+  "ui": {"office_panels": ["sample"], "driver_panels": []}
+}

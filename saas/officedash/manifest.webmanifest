@@ -1,0 +1,10 @@
+{
+  "name": "OFFICEdash",
+  "short_name": "OFFICEdash",
+  "description": "The customer dashboard. One shell, every office, plugins appear as pages.",
+  "start_url": "/office",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0e2a5c",
+  "icons": []
+}

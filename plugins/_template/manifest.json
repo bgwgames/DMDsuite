@@ -1,0 +1,15 @@
+{
+  "id": "my_feature",
+  "name": "My Plugin",
+  "kind": "describe it in one word; it labels reports only, it does NOT change how the plugin is installed",
+  "version": 1,
+  "requires": [],
+  "capabilities": ["data", "events", "permissions", "endpoints", "panels"],
+  "options": [
+    {"id": "extra_thing", "name": "Optional extra", "default": false}
+  ],
+  "tables": ["my_feature_rows"],
+  "permissions": ["my_feature.view", "my_feature.edit"],
+  "events": {"publishes": ["my_feature.happened"], "subscribes": ["job.completed"]},
+  "ui": {"office_panels": ["my_feature"], "driver_panels": []}
+}

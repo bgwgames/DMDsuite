@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch Assistant</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#122a4d; --orange:#f47b20; --ink:#1c2530;
+    --paper:#f6f8fb; --line:#dfe6ef; --good:#1d9e5f; --bad:#c0392b;
+    --muted:#5c6b7f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px}
+  header .logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;
+    border:2px solid var(--orange)}
+  header h1{font-size:17px;margin:0}
+  header .sub{font-size:12px;color:#b9c6d8}
+  header .spacer{flex:1}
+  .pill{font-size:12px;padding:4px 12px;border-radius:999px;background:var(--navy2);color:#cfe0f5}
+  .pill.on{background:#123a26;color:#7fe0ae}
+  .pill.off{background:#3a1414;color:#f0a9a0}
+  main{max-width:980px;margin:22px auto;padding:0 18px;display:grid;gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h2{margin:0 0 8px;font-size:15px}
+  .card .note{color:var(--muted);font-size:13px;margin:0 0 10px}
+  button{font:inherit;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;
+    background:var(--orange);color:#fff;font-weight:600}
+  button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    width:100%;background:#fff}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  pre.out{background:var(--navy);color:#d7e3f4;border-radius:8px;padding:12px;
+    font-size:12.5px;white-space:pre-wrap;max-height:260px;overflow:auto;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--orange);width:0%;transition:width .3s}
+  .banner{border-radius:8px;padding:10px 14px;font-size:13px;margin-top:8px}
+  .banner.good{background:#e5f6ec;color:#145c39;border:1px solid #bfe6cf}
+  .banner.bad{background:#fdecea;color:#7c2a20;border:1px solid #f2c4bd}
+  .muted{color:var(--muted)}
+  .kv{font-size:13px;color:var(--muted)}
+  .answer{white-space:pre-wrap;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DMD</div>
+  <div><h1>Dispatch Assistant</h1>
+    <div class="sub">its own software &middot; synthetic instance &middot; read-only folders</div></div>
+  <div class="spacer"></div>
+  <span class="pill" id="model-pill">model: reading&hellip;</span>
+  <span class="pill" id="inst-pill">instance</span>
+</header>
+<main>
+
+  <section class="card" id="card-status">
+    <h2>Status</h2>
+    <p class="note">Everything below is measured inside a throw-away synthetic
+      instance - a fake owner on a private store. Nothing real is read or sent.</p>
+    <div id="status-body" class="kv">Loading&hellip;</div>
+  </section>
+
+  <section class="card">
+    <h2>Index a folder</h2>
+    <p class="note">Folders are read READ-ONLY, chunked into the instance's own
+      tables. Progress is measured, and the estimate names what it was measured from.</p>
+    <div class="row">
+      <input type="text" id="attach-path" placeholder="C:\path\to\a\project\folder">
+      <button id="attach-btn">Attach &amp; index</button>
+    </div>
+    <div class="bar"><i id="prog-bar"></i></div>
+    <div class="kv" id="prog-text">no project selected</div>
+    <div id="attach-out"></div>
+  </section>
+
+  <section class="card">
+    <h2>Ask the project</h2>
+    <p class="note">The call returns at once with its evidence; the answer then
+      arrives in streamed pieces with time-to-first-token measured.</p>
+    <div class="row">
+      <input type="text" id="question" placeholder="Where does the dispatch flow start?">
+      <label class="kv"><input type="checkbox" id="web-on"> include public knowledge</label>
+      <button id="ask-btn">Ask</button>
+    </div>
+    <div class="answer" id="answer-out"></div>
+    <div class="kv" id="answer-meta"></div>
+  </section>
+
+  <section class="card">
+    <h2>Search the index</h2>
+    <div class="row">
+      <input type="text" id="search-q" placeholder="search words">
+      <button id="search-btn" class="ghost">Search</button>
+    </div>
+    <div id="search-out"></div>
+  </section>
+
+  <section class="card">
+    <h2>Model runner</h2>
+    <p class="note">Loaded / unloaded is the runner's own reading, re-read after
+      the action. This software runs no model itself.</p>
+    <div class="row">
+      <button id="model-reload" class="ghost">Re-read</button>
+      <button id="model-unload" class="ghost">Unload</button>
+      <span class="kv" id="model-out"></span>
+    </div>
+  </section>
+
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let project = 1;          // the synthetic instance keeps one project
+
+async function getJson(url){ const r = await fetch(url); return r.json(); }
+async function postJson(url, body){
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+                              body: JSON.stringify(body||{})});
+  return r.json();
+}
+function banner(el, cls, text){ el.innerHTML = '<div class="banner '+cls+'">'+esc(text)+'</div>'; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function refreshStatus(){
+  try{
+    const st = await getJson("/api/assistant/status");
+    const projects = (st.projects)||[];
+    if (projects.length) project = projects[0].id;
+    $("#status-body").innerHTML =
+      "instance: <strong>synthetic</strong> &middot; plugins: " +
+      esc((st.active||[]).join(", ")||"(none)") +
+      " &middot; projects: " + projects.length +
+      (projects.length ? " &middot; indexed files: " +
+        esc(projects.map(p=>p.files).join(", ")) : "");
+    $("#inst-pill").textContent = "instance up";
+    $("#inst-pill").className = "pill on";
+  }catch(e){
+    $("#inst-pill").textContent = "instance down";
+    $("#inst-pill").className = "pill off";
+  }
+  refreshModel();
+}
+
+async function refreshProgress(){
+  try{
+    const q = await getJson("/api/assistant/index/"+project);
+    const p = q.progress || q;
+    if(!p || !p.state) return;
+    $("#prog-bar").style.width = (p.percent||0) + "%";
+    $("#prog-text").textContent =
+      p.state + " - " + (p.done||0) + "/" + (p.total||0) +
+      (p.percent!=null ? " ("+p.percent+"%)" : "") +
+      (p.estimate_basis ? " - estimate: " + p.estimate_basis : "");
+    if (p.state === "ready") {
+      $("#prog-text").textContent += " - ready";
+      return;
+    }
+  }catch(e){}
+  setTimeout(refreshProgress, 600);
+}
+
+async function refreshModel(){
+  try{
+    const m = await getJson("/api/assistant/model");
+    const pill = $("#model-pill");
+    if (!m.measured){
+      pill.textContent = "model: not measured";
+      pill.className = "pill";
+      $("#model-out").textContent = m.source || "no residency reading";
+      return;
+    }
+    if (m.wanted_loaded){
+      pill.textContent = "model: loaded (" + (m.resident_mb||0) + " MB)";
+      pill.className = "pill on";
+    } else {
+      pill.textContent = "model: unloaded";
+      pill.className = "pill off";
+    }
+    $("#model-out").textContent = "read from " + (m.source||"?") ;
+  }catch(e){
+    $("#model-pill").textContent = "model: unreachable";
+  }
+}
+
+$("#attach-btn").addEventListener("click", async () => {
+  const folder = $("#attach-path").value.trim();
+  if (!folder) return banner($("#attach-out"), "bad", "Type a folder first.");
+  $("#attach-btn").disabled = true;
+  try{
+    const r = await postJson("/api/assistant/attach", {folder});
+    if (r.error) banner($("#attach-out"), "bad", r.error);
+    else banner($("#attach-out"), "good", "attached - indexing started");
+    refreshProgress();
+  }finally{ $("#attach-btn").disabled = false; }
+});
+
+$("#ask-btn").addEventListener("click", async () => {
+  const question = $("#question").value.trim();
+  if (!question) return;
+  $("#ask-btn").disabled = true;
+  $("#answer-out").textContent = "";
+  $("#answer-meta").textContent = "asking...";
+  try{
+    const started = await postJson("/api/assistant/chat/"+project,
+                                   {question, web: $("#web-on").checked});
+    if (started.error){ banner($("#answer-meta"), "bad", started.error);
+      $("#ask-btn").disabled=false; return; }
+    let cursor = 0, first = null;
+    for (let i=0;i<600;i++){
+      const t = await getJson("/api/assistant/answer/"+project+"/"+started.id+"?after="+cursor);
+      if (t.text){ if(first===null) first = Date.now(); $("#answer-out").textContent += t.text; cursor = t.next; }
+      if (t.state === "ready"){
+        $("#answer-meta").textContent =
+          "first token " + (t.first_token_ms||"?") + " ms - " +
+          (t.pieces||0) + " piece(s) - " + ((t.sources)||[]).length + " evidence row(s)";
+        break;
+      }
+      await new Promise(r=>setTimeout(r,120));
+    }
+  }finally{ $("#ask-btn").disabled = false; }
+});
+
+$("#search-btn").addEventListener("click", async () => {
+  const q = $("#search-q").value.trim();
+  if (!q) return;
+  const r = await getJson("/api/assistant/search/"+project+"?q="+encodeURIComponent(q));
+  const rows = (r.rows||[]).map(row =>
+    "<tr><td>"+esc(row.file||row.path||"")+"</td><td>"+esc((row.text||"").slice(0,140))+"</td></tr>").join("");
+  $("#search-out").innerHTML =
+    "<table><tr><th>where</th><th>what</th></tr>"+(rows||"<tr><td colspan=2 class=muted>no hits</td></tr>")+"</table>" +
+    "<div class=kv>"+esc(r.ms||"?")+" ms - "+esc(r.candidates||0)+" candidate(s) examined</div>";
+});
+
+$("#model-reload").addEventListener("click", refreshModel);
+$("#model-unload").addEventListener("click", async () => {
+  const r = await postJson("/api/assistant/model", {action:"unload"});
+  banner($("#model-out"), r.confirmed?"good":"bad",
+         r.confirmed ? "released and re-read: confirmed" : (r.detail||"refused"));
+  refreshModel();
+});
+
+refreshStatus();
+refreshProgress();
+</script>
+</body>
+</html>

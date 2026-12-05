@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMDsuite - Dispatch Engine Test &amp; Health Dashboard</title>
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo-wrap"><img class="brand-logo"
+        src="/static/logo.png" alt="DMDsuite"></span>
+    <div class="brand-text">
+      <h1 class="sr-only">DMDsuite</h1>
+      <p>Dispatch Engine &middot; test &amp; health dashboard</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="engine-chip" class="chip chip-top">loading engine&hellip;</span>
+    <button id="run-all" class="btn btn-primary">Run all suites</button>
+  </div>
+</header>
+
+<div class="d13-banner" role="note">
+  <span class="d13-dot" aria-hidden="true"></span>
+  D13 safety: live mode is a practice tool - it is never production, and
+  every record it creates is fake and tagged [DMD-TEST]. The office checks
+  tab runs each office's own product on a throw-away engine instance of its
+  own, with a dmd_* account, on its own database.
+</div>
+
+<div class="shell">
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <nav class="rail" aria-label="Sections">
+    <button class="tab tab-active" data-tab="overview">Overview</button>
+    <div class="rail-group">The five pillars</div>
+    <div id="pillar-tabs"></div>
+    <div class="rail-group">Product</div>
+    <button class="tab" data-tab="library">Plugin library</button>
+    <a class="tab site-link" href="/website">Product website</a>
+    <div class="rail-group">Engine</div>
+    <button class="tab" data-tab="live">Live checks</button>
+    <button class="tab" data-tab="audit">Word audit</button>
+    <button class="tab" data-tab="about">About the engine</button>
+  </nav>
+</div>
+
+<script src="/static/app.js"></script>
+<script src="/static/library.js"></script>
+
+</body>
+</html>

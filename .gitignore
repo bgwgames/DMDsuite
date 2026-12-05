@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- Runtime data & logs (never commit live business data) ---
+data/
+logs/
+unsloth-tmp/
+launchers/logs/
+launchers/state/
+*.log
+
+# --- Secrets & keys ---
+*.dpapi
+
+# --- Build artifacts & backups (regenerable, not source) ---
+dist/
+*.zip
+
+# --- Archive & scratch (junk sweep lives here, stays local) ---
+_archive/
+studio_exec_*.py
+tmp*.txt
+tmp_*.log
+
+# --- Local tooling ---
+.local/

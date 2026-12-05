@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support App - Dispatch Engine SGEN</title>
+<link rel="stylesheet" href="/static/support/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <h1>Support App</h1>
+        <p>Dispatch Engine<br>our side only (D3d)</p>
+      </div>
+    </div>
+
+    <nav class="side-section" aria-label="Diagnostics">
+      <h2>Per-customer diagnostics</h2>
+      <p class="side-note">Read-only, through the tenant&rsquo;s own JSON
+         API. Every read is a cross-tenant action and gets logged.</p>
+      <label class="field-label" for="tenant-select">Tenant</label>
+      <select id="tenant-select" class="input"><option value="">loading&hellip;</option></select>
+      <button id="run-diag" class="btn btn-primary">Run diagnostics</button>
+    </nav>
+
+    <div class="side-footer">
+      <p>Support team only. Diagnostics are read-only.</p>
+      <p>AI-guided troubleshooting arrives with Qwen (D16).</p>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <h2>Diagnostics</h2>
+        <p class="page-sub">What IS happening, straight from the tenant&rsquo;s
+           engine - plus the knowledge bundle: what SHOULD happen.</p>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Diagnostics result">
+      <h3>Result</h3>
+      <pre id="diag-out" class="diag-out">Pick a tenant and run diagnostics.</pre>
+    </section>
+
+    <section class="panel" aria-label="Knowledge bundle">
+      <h3>Engine knowledge bundle (D15)</h3>
+      <p class="side-note">Machine-readable documentation of the engine
+         itself - the seed for AI-guided support. Rebuilt from source, so it
+         never drifts.</p>
+      <div id="knowledge" class="knowledge">Loading&hellip;</div>
+    </section>
+  </main>
+
+</div>
+<script src="/static/support/app.js"></script>
+</body>
+</html>
